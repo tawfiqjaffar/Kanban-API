@@ -1,0 +1,34 @@
+/* (C)2024 */
+package fr.jozait.kanban.exception;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import lombok.Getter;
+import org.springframework.http.HttpStatus;
+
+@Getter
+@JsonIgnoreProperties(value = {"cause", "stackTrace", "suppressed", "localizedMessage"})
+public class KanbanException extends RuntimeException {
+
+  public static KanbanException AUTHENTICATION_FAILED =
+      KanbanException.of("Authentication failed. Please log in.", HttpStatus.UNAUTHORIZED);
+
+  public static KanbanException GROUP_ALREADY_EXISTS =
+      KanbanException.of("A group with the given name already exists", HttpStatus.CONFLICT);
+
+  private final String message;
+
+  private final HttpStatus status;
+
+  private final Integer code;
+
+  public KanbanException(String message, HttpStatus status) {
+    super(message);
+    this.message = message;
+    this.status = status;
+    this.code = status.value();
+  }
+
+  public static KanbanException of(String message, HttpStatus status) {
+    return new KanbanException(message, status);
+  }
+}
