@@ -12,8 +12,8 @@ public class KanbanException extends RuntimeException {
   public static KanbanException AUTHENTICATION_FAILED =
       KanbanException.of("Authentication failed. Please log in.", HttpStatus.UNAUTHORIZED);
 
-  public static KanbanException GROUP_ALREADY_EXISTS =
-      KanbanException.of("A group with the given name already exists", HttpStatus.CONFLICT);
+  public static KanbanException USER_ALREADY_EXISTS =
+      KanbanException.of("A user with the given name already exists", HttpStatus.CONFLICT);
 
   private final String message;
 

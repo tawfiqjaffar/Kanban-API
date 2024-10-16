@@ -11,13 +11,13 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.UuidGenerator;
 
-@Entity(name = "k_group")
+@Entity(name = "k_user")
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
 @Setter
 @Builder
-public class Group {
+public class User {
   @UuidGenerator @Id private String id;
 
   private String name;

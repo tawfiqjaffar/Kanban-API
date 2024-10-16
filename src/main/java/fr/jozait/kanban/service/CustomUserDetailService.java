@@ -1,11 +1,11 @@
 /* (C)2024 */
 package fr.jozait.kanban.service;
 
-import fr.jozait.kanban.domain.Group;
+import fr.jozait.kanban.domain.User;
 import fr.jozait.kanban.exception.KanbanException;
-import fr.jozait.kanban.repository.GroupRepository;
+import fr.jozait.kanban.repository.UserRepository;
 import java.util.Collections;
-import org.springframework.security.core.userdetails.User;
+
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -14,19 +14,19 @@ import org.springframework.stereotype.Service;
 @Service
 public class CustomUserDetailService implements UserDetailsService {
 
-  private final GroupRepository groupRepository;
+  private final UserRepository userRepository;
 
-  public CustomUserDetailService(GroupRepository groupRepository) {
-    this.groupRepository = groupRepository;
+  public CustomUserDetailService(UserRepository userRepository) {
+    this.userRepository = userRepository;
   }
 
   @Override
   public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-    Group group =
-        groupRepository
+    User user =
+        userRepository
             .findByName(username)
             .orElseThrow(() -> KanbanException.AUTHENTICATION_FAILED);
 
-    return new User(group.getName(), group.getPassword(), Collections.emptyList());
+    return new org.springframework.security.core.userdetails.User(user.getName(), user.getPassword(), Collections.emptyList());
   }
 }

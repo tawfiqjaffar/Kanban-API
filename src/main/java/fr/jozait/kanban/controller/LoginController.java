@@ -1,7 +1,7 @@
 /* (C)2024 */
 package fr.jozait.kanban.controller;
 
-import fr.jozait.kanban.domain.Group;
+import fr.jozait.kanban.domain.User;
 import fr.jozait.kanban.domain.login.JwtResponse;
 import fr.jozait.kanban.domain.login.LoginRequest;
 import fr.jozait.kanban.service.LoginService;
@@ -28,8 +28,8 @@ public class LoginController {
   }
 
   @PostMapping("/register")
-  public ResponseEntity<Group> register(@RequestBody LoginRequest loginRequest) {
-    var group = loginService.register(loginRequest);
-    return ResponseEntity.ok(group);
+  public ResponseEntity<User> register(@RequestBody LoginRequest loginRequest) {
+    var user = loginService.register(loginRequest);
+    return ResponseEntity.ok(user);
   }
 }

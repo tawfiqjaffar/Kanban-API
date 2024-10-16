@@ -24,8 +24,7 @@ public class JwtTokenProvider {
   }
 
   private SecretKey key() {
-    SecretKey key = Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
-    return key;
+      return Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
   }
 
   public Boolean validateToken(String token) {

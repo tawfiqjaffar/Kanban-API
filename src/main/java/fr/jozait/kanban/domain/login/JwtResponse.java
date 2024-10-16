@@ -1,7 +1,7 @@
 /* (C)2024 */
 package fr.jozait.kanban.domain.login;
 
-import fr.jozait.kanban.domain.Group;
+import fr.jozait.kanban.domain.User;
 import lombok.Builder;
 import lombok.Data;
 
@@ -11,5 +11,5 @@ public class JwtResponse {
 
   private String jwt;
 
-  private Group group;
+  private User user;
 }

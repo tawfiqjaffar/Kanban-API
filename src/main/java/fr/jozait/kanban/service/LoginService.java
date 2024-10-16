@@ -1,11 +1,11 @@
 /* (C)2024 */
 package fr.jozait.kanban.service;
 
-import fr.jozait.kanban.domain.Group;
+import fr.jozait.kanban.domain.User;
 import fr.jozait.kanban.domain.login.JwtResponse;
 import fr.jozait.kanban.domain.login.LoginRequest;
 import fr.jozait.kanban.exception.KanbanException;
-import fr.jozait.kanban.repository.GroupRepository;
+import fr.jozait.kanban.repository.UserRepository;
 import fr.jozait.kanban.validator.PasswordConstraintsValidator;
 import org.passay.PasswordValidator;
 import org.springframework.http.HttpStatus;
@@ -21,18 +21,18 @@ public class LoginService {
 
   private final PasswordEncoder passwordEncoder;
 
-  private final GroupRepository groupRepository;
+  private final UserRepository userRepository;
 
   private final JwtTokenProvider jwtTokenProvider;
 
   public LoginService(
       AuthenticationManager authenticationManager,
       PasswordEncoder passwordEncoder,
-      GroupRepository groupRepository,
+      UserRepository userRepository,
       JwtTokenProvider jwtTokenProvider) {
     this.authenticationManager = authenticationManager;
     this.passwordEncoder = passwordEncoder;
-    this.groupRepository = groupRepository;
+    this.userRepository = userRepository;
     this.jwtTokenProvider = jwtTokenProvider;
   }
 
@@ -43,16 +43,16 @@ public class LoginService {
     Authentication authenticationResponse =
         authenticationManager.authenticate(authenticationRequest);
     String token = jwtTokenProvider.generateToken(authenticationResponse);
-    Group group =
-        groupRepository
+    User user =
+        userRepository
             .findByName(authenticationResponse.getName())
             .orElseThrow(() -> KanbanException.AUTHENTICATION_FAILED);
-    return JwtResponse.builder().group(group).jwt(token).build();
+    return JwtResponse.builder().user(user).jwt(token).build();
   }
 
-  public Group register(LoginRequest loginRequest) {
-    if (groupRepository.existsByName(loginRequest.getUsername())) {
-      throw KanbanException.GROUP_ALREADY_EXISTS;
+  public User register(LoginRequest loginRequest) {
+    if (userRepository.existsByName(loginRequest.getUsername())) {
+      throw KanbanException.USER_ALREADY_EXISTS;
     }
     var passwordValidator = new PasswordValidator(PasswordConstraintsValidator.RULES);
     var validationResult =
@@ -62,12 +62,12 @@ public class LoginService {
           PasswordConstraintsValidator.getMessage(passwordValidator, validationResult),
           HttpStatus.BAD_REQUEST);
     }
-    Group group =
-        Group.builder()
+    User user =
+        User.builder()
             .name(loginRequest.getUsername())
             .password(passwordEncoder.encode(loginRequest.getPassword()))
             .build();
-    group = groupRepository.save(group);
-    return group;
+    user = userRepository.save(user);
+    return user;
   }
 }
