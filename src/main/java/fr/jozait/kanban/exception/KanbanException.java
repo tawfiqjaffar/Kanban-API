@@ -15,6 +15,9 @@ public class KanbanException extends RuntimeException {
   public static KanbanException USER_ALREADY_EXISTS =
       KanbanException.of("A user with the given name already exists", HttpStatus.CONFLICT);
 
+  public static KanbanException BOARD_DOES_NOT_EXIST =
+          KanbanException.of("Board not found.", HttpStatus.NOT_FOUND);
+
   private final String message;
 
   private final HttpStatus status;

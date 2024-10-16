@@ -4,6 +4,7 @@ package fr.jozait.kanban.domain;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -11,7 +12,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.UuidGenerator;
 
-@Entity(name = "k_user")
+@Entity
+@Table(name = "k_user")
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter

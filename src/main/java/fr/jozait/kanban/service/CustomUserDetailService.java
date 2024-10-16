@@ -1,11 +1,10 @@
 /* (C)2024 */
 package fr.jozait.kanban.service;
 
+import fr.jozait.kanban.domain.CustomUserDetails;
 import fr.jozait.kanban.domain.User;
 import fr.jozait.kanban.exception.KanbanException;
 import fr.jozait.kanban.repository.UserRepository;
-import java.util.Collections;
-
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -27,6 +26,6 @@ public class CustomUserDetailService implements UserDetailsService {
             .findByName(username)
             .orElseThrow(() -> KanbanException.AUTHENTICATION_FAILED);
 
-    return new org.springframework.security.core.userdetails.User(user.getName(), user.getPassword(), Collections.emptyList());
+    return CustomUserDetails.of(user.getId(), user.getName(), user.getPassword());
   }
 }
