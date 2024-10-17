@@ -5,6 +5,7 @@ import fr.jozait.kanban.domain.User;
 import fr.jozait.kanban.domain.login.JwtResponse;
 import fr.jozait.kanban.domain.login.LoginRequest;
 import fr.jozait.kanban.service.LoginService;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -21,12 +22,14 @@ public class LoginController {
     this.loginService = loginService;
   }
 
+  @Operation(summary = "Se connecter")
   @PostMapping("/login")
   public ResponseEntity<JwtResponse> login(@RequestBody LoginRequest loginRequest) {
     var result = loginService.login(loginRequest);
     return ResponseEntity.ok(result);
   }
 
+  @Operation(summary = "Se créer un compte")
   @PostMapping("/register")
   public ResponseEntity<User> register(@RequestBody LoginRequest loginRequest) {
     var user = loginService.register(loginRequest);

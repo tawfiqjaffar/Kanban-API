@@ -4,6 +4,7 @@ package fr.jozait.kanban.controller;
 import fr.jozait.kanban.domain.StatusObject;
 import fr.jozait.kanban.domain.column.Column;
 import fr.jozait.kanban.service.column.ColumnService;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import java.util.List;
 import org.springframework.http.ResponseEntity;
@@ -28,6 +29,8 @@ public class ColumnController {
     this.columnService = columnService;
   }
 
+
+@Operation(summary = "Récupérer toutes les colonnes d'un board")
   @GetMapping("/board/{boardId}")
   public ResponseEntity<List<Column>> findColumnsByBoardId(
       @PathVariable String boardId, Authentication authentication) {
@@ -35,6 +38,7 @@ public class ColumnController {
     return ResponseEntity.ok(columns);
   }
 
+  @Operation(summary = "Créer une colonne dans un board")
   @PostMapping("/board/{boardId}/name/{name}")
   public ResponseEntity<Column> create(
       @PathVariable String boardId, @PathVariable String name, Authentication authentication) {
@@ -42,6 +46,7 @@ public class ColumnController {
     return ResponseEntity.ok(column);
   }
 
+  @Operation(summary = "Mise à jour d'une colonne")
   @PutMapping("/")
   public ResponseEntity<Column> update(@RequestBody Column body, Authentication authentication) {
     Column column = columnService.update(body, authentication);
