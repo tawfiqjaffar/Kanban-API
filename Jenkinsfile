@@ -50,7 +50,7 @@ pipeline {
                     def cdCommand = "cd kanban"
                     def checkoutCommand = "git checkout ${branch}"
                     def pullCommand = "git pull --rebase"
-                    def addAndCommitCommand = "git add --all && git commit -m 'Auto commit' && git push"
+                    def addAndCommitCommand = "git add --all && git commit -m \"Auto commit\" && git push"
                     def dockerUpCommand = "docker-compose -f ${dockerComposeFile} -p ${stackName} up --build -d"
                     def sshCommand = "ssh -oStrictHostKeyChecking=no joza@tuesday.joza-it.fr"
                     sh "${sshCommand} '${cdCommand} && ${checkoutCommand}'"
