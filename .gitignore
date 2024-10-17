@@ -524,6 +524,7 @@ sketch
 # Session
 Session.vim
 Sessionx.vim
+domain.d.ts
 # Temporary
 .netrwhist
 # Auto-generated tag files
