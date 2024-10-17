@@ -15,7 +15,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 @RestController
 @RequestMapping("${api.base.url}/boards")
@@ -40,6 +39,7 @@ public class BoardController {
 
     return ResponseEntity.ok(board);
   }
+
   @PostMapping("/{name}")
   public ResponseEntity<Board> create(@PathVariable String name, Authentication authentication) {
     Board board = boardService.create(name, authentication);
@@ -47,14 +47,15 @@ public class BoardController {
   }
 
   @PutMapping("/{id}/{name}")
-  public ResponseEntity<Board> update(@PathVariable String id, @PathVariable String name, Authentication authentication) {
+  public ResponseEntity<Board> update(
+      @PathVariable String id, @PathVariable String name, Authentication authentication) {
     Board board = boardService.update(id, name, authentication);
     return ResponseEntity.ok(board);
   }
 
-
   @DeleteMapping("/{id}")
-  public ResponseEntity<StatusObject<Board>> delete(@PathVariable String id, Authentication authentication) {
+  public ResponseEntity<StatusObject<Board>> delete(
+      @PathVariable String id, Authentication authentication) {
     StatusObject<Board> result = boardService.delete(id, authentication);
 
     return ResponseEntity.ok(result);
