@@ -7,11 +7,7 @@ import fr.jozait.kanban.exception.KanbanException;
 import fr.jozait.kanban.repository.ColumnRepository;
 import fr.jozait.kanban.service.UserService;
 import fr.jozait.kanban.service.board.BoardService;
-
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
@@ -33,11 +29,10 @@ public class ColumnService {
     this.userService = userService;
   }
 
-  private Column findByIdAndBoardId(String id, String boardId, Authentication authentication) {
-    var board = boardService.findByIdAndUserId(boardId, authentication);
+  public void findByIdAndBoardId(String id, String boardId, Authentication authentication) {
+    boardService.findByIdAndUserId(boardId, authentication, false);
     var columnOpt = columnRepository.findByIdAndBoardId(id, boardId);
     columnOpt.orElseThrow(() -> KanbanException.COLUMN_DOES_NOT_EXIST);
-    return columnOpt.get();
   }
 
   public List<Column> findColumnsByBoardId(String boardId, Authentication authentication) {
@@ -46,15 +41,15 @@ public class ColumnService {
   }
 
   public Column create(String boardId, String name, Authentication authentication) {
-    var board = boardService.findByIdAndUserId(boardId, authentication);
-    var existingColumns = findColumnsByBoardId(board.getId(), authentication);
+    var board = boardService.findByIdAndUserId(boardId, authentication, false);
+    var existingColumns = findColumnsByBoardId(board.getBoard().getId(), authentication);
     var newRank = existingColumns.isEmpty() ? 0 : existingColumns.getLast().getRank() + 1;
-    var column = Column.of(name, board.getId(), newRank);
+    var column = Column.of(name, board.getBoard().getId(), newRank);
     return columnRepository.save(column);
   }
 
   public Column update(Column body, Authentication authentication) {
-    boardService.findByIdAndUserId(body.getBoardId(), authentication);
+    boardService.findByIdAndUserId(body.getBoardId(), authentication, false);
     return columnRepository.save(body);
   }
 
@@ -63,7 +58,7 @@ public class ColumnService {
         columnRepository
             .findById(columnId)
             .orElseThrow(() -> KanbanException.COLUMN_DOES_NOT_EXIST);
-    boardService.findByIdAndUserId(column.getBoardId(), authentication);
+    boardService.findByIdAndUserId(column.getBoardId(), authentication, false);
     columnRepository.deleteById(columnId);
     return StatusObject.of(
         DELETE_COLUMN_MESSAGE.formatted(column.getName()), HttpStatus.OK, column);

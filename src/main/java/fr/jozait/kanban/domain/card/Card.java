@@ -1,3 +1,4 @@
+/* (C)2024 */
 package fr.jozait.kanban.domain.card;
 
 import fr.jozait.kanban.domain.BaseEntityWithAudit;
@@ -16,13 +17,15 @@ import lombok.NoArgsConstructor;
 @Data
 public class Card extends BaseEntityWithAudit {
 
-    private String title;
+  private String title;
 
-    private String body;
+  private String body;
 
-    private String columnId;
+  private String columnId;
 
-    private Integer rank;
+  private Integer rank;
 
-
+  public static Card of(CardCreationForm body, Integer rank) {
+    return new Card(body.getTitle(), body.getBody(), body.getColumnId(), rank);
+  }
 }

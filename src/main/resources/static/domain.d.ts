@@ -38,6 +38,14 @@ export interface Board extends BaseEntityWithAudit {
     userId: string;
 }
 
+export interface BoardDto {
+    columns: ColumnDto[];
+    board: Board;
+}
+
+export interface BoardDtoBuilder {
+}
+
 export interface Card extends BaseEntityWithAudit {
     title: string;
     body: string;
@@ -45,10 +53,37 @@ export interface Card extends BaseEntityWithAudit {
     rank: number;
 }
 
+export interface CardCreationForm {
+    title: string;
+    body: string;
+    columnId: string;
+    boardId: string;
+    rank: number;
+}
+
+export interface CardCreationFormBuilder {
+}
+
+export interface CardDto {
+    card: Card;
+    boardId: string;
+}
+
+export interface CardDtoBuilder {
+}
+
 export interface Column extends BaseEntityWithAudit {
     name: string;
     boardId: string;
     rank: number;
+}
+
+export interface ColumnDto {
+    column: Column;
+    cards: CardDto[];
+}
+
+export interface ColumnDtoBuilder {
 }
 
 export interface JwtResponse {
@@ -70,9 +105,9 @@ export interface GrantedAuthority extends Serializable {
 
 export interface UserDetails extends Serializable {
     enabled: boolean;
-    authorities: GrantedAuthority[];
     username: string;
     password: string;
+    authorities: GrantedAuthority[];
     accountNonExpired: boolean;
     accountNonLocked: boolean;
     credentialsNonExpired: boolean;

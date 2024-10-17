@@ -21,6 +21,9 @@ public class KanbanException extends RuntimeException {
   public static KanbanException COLUMN_DOES_NOT_EXIST =
       KanbanException.of("Column not found.", HttpStatus.NOT_FOUND);
 
+  public static KanbanException CARD_DOES_NOT_EXIST =
+      KanbanException.of("Card not found.", HttpStatus.NOT_FOUND);
+
   private final String message;
 
   private final HttpStatus status;

@@ -48,8 +48,8 @@ public class SecurityConfig {
         .authorizeHttpRequests(
             requests ->
                 requests
-                        .requestMatchers("/domain.d.ts")
-                        .permitAll()
+                    .requestMatchers("/domain.d.ts")
+                    .permitAll()
                     .requestMatchers("/h2-console/**")
                     .permitAll()
                     .requestMatchers(

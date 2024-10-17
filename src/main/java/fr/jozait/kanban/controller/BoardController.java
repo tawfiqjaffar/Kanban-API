@@ -3,6 +3,7 @@ package fr.jozait.kanban.controller;
 
 import fr.jozait.kanban.domain.StatusObject;
 import fr.jozait.kanban.domain.board.Board;
+import fr.jozait.kanban.domain.board.BoardDto;
 import fr.jozait.kanban.service.board.BoardService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import java.util.List;
@@ -34,8 +35,8 @@ public class BoardController {
   }
 
   @GetMapping("/{id}")
-  public ResponseEntity<Board> findById(@PathVariable String id, Authentication authentication) {
-    Board board = boardService.findByIdAndUserId(id, authentication);
+  public ResponseEntity<BoardDto> findById(@PathVariable String id, Authentication authentication) {
+    var board = boardService.findByIdAndUserId(id, authentication, true);
 
     return ResponseEntity.ok(board);
   }
