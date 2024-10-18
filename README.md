@@ -6,6 +6,7 @@ Le but de ce TP est de créer une application front-end avec **React** qui repro
 
 Vous utiliserez un backend déjà fourni pour gérer les données (boards, colonnes, cartes, commentaires). Une documentation est disponible ici : [https://kanban-api.joza-it.fr/swagger-ui.html](https://kanban-api.joza-it.fr/swagger-ui.html).
 
+Vous n'avez pas besoin de cloner ce projet, sauf indication contraire du professeur.
 
 L'application permettra aux utilisateurs de créer et de gérer des boards, des colonnes et des cartes avec une interface réactive et dynamique.
 
