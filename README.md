@@ -139,6 +139,7 @@ Il sera donc judicieux d'executer le docker-compose vous même au fur et à mesu
 - [Documentation officielle de React](https://reactjs.org/docs/getting-started.html)
 - [Documentation de React Router](https://reactrouter.com/)
 - [Axios pour les requêtes HTTP](https://github.com/axios/axios)
+- [Zustand pour la gestion des états](https://github.com/pmndrs/zustand)
 - [react-beautiful-dnd pour le drag-and-drop](https://github.com/atlassian/react-beautiful-dnd)
 
 ### docker-compose.yml
