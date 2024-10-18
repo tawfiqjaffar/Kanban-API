@@ -130,6 +130,7 @@ Vous devrez rendre votre projet via un dépôt GitHub. Voici les points importan
 Le correcteur executera la commande `docker-compose up --build` pour executer votre projet. Ils doit donc il y a voir un `docker-compose.yml`, un `Dockerfile` et un `nginx.conf` à la racine de votre projet. Vous trouverez ces fichiers ci-dessous.
 
 Il sera donc judicieux d'executer le docker-compose vous même au fur et à mesure de votre phase de développement pour éviter les mauvaise surprises.
+Après avoir executé le `docker-compose.yml`, ouvrez la page [http://localhost:8081/](http://localhost:8081/). Si votre application apparaît à l'écran, c'est que votre correcteur pourra vous corriger.
 
 ---
 
