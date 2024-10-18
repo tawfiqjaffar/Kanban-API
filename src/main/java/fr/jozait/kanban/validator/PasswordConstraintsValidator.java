@@ -14,7 +14,6 @@ import org.passay.WhitespaceRule;
 
 public class PasswordConstraintsValidator {
 
-  private static PasswordValidator validator;
   private static final int MIN_CHARACTERS = 8;
 
   private static final int MAX_CHARACTERS = 24;

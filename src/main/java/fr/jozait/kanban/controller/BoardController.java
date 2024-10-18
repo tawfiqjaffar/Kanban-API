@@ -36,7 +36,9 @@ public class BoardController {
     return ResponseEntity.ok(boards);
   }
 
-  @Operation(summary = "Rechercher un board grace à son id, et récupérer les détails de ce que le board contient")
+  @Operation(
+      summary =
+          "Rechercher un board grace à son id, et récupérer les détails de ce que le board contient")
   @GetMapping("/{id}")
   public ResponseEntity<BoardDto> findById(@PathVariable String id, Authentication authentication) {
     var board = boardService.findByIdAndUserId(id, authentication, true);

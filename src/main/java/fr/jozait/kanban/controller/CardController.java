@@ -27,7 +27,7 @@ public class CardController {
     this.cardService = cardService;
   }
 
-  @Operation(summary =  "Créer une carte")
+  @Operation(summary = "Créer une carte")
   @PostMapping("/")
   public ResponseEntity<Card> create(
       @RequestBody CardCreationForm form, Authentication authentication) {
@@ -35,8 +35,8 @@ public class CardController {
 
     return ResponseEntity.ok(card);
   }
-  @Operation(summary =  "Suppresion d'une carte")
 
+  @Operation(summary = "Suppresion d'une carte")
   @PostMapping("/{id}/delete")
   public ResponseEntity<StatusObject<Card>> delete(
       @PathVariable String id, @RequestBody CardCreationForm form, Authentication authentication) {
@@ -45,8 +45,7 @@ public class CardController {
     return ResponseEntity.ok(response);
   }
 
-  @Operation(summary =  "Mise à jour d'une carte")
-
+  @Operation(summary = "Mise à jour d'une carte")
   @PutMapping("/{id}")
   public ResponseEntity<Card> update(
       @PathVariable String id, @RequestBody CardCreationForm form, Authentication authentication) {
@@ -54,8 +53,7 @@ public class CardController {
     return ResponseEntity.ok(card);
   }
 
-  @Operation(summary =  "Déplacer une carte vers une nouvelle colonne")
-
+  @Operation(summary = "Déplacer une carte vers une nouvelle colonne")
   @PutMapping("/{id}/move-to/{newColumnId}")
   public ResponseEntity<Card> moveTo(
       @PathVariable String id,

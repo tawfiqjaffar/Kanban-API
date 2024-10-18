@@ -29,8 +29,7 @@ public class ColumnController {
     this.columnService = columnService;
   }
 
-
-@Operation(summary = "Récupérer toutes les colonnes d'un board")
+  @Operation(summary = "Récupérer toutes les colonnes d'un board")
   @GetMapping("/board/{boardId}")
   public ResponseEntity<List<Column>> findColumnsByBoardId(
       @PathVariable String boardId, Authentication authentication) {
@@ -53,6 +52,7 @@ public class ColumnController {
     return ResponseEntity.ok(column);
   }
 
+  @Operation(summary = "Suppression d'une colonne")
   @DeleteMapping("/{columnId}")
   public ResponseEntity<StatusObject<Column>> delete(
       @PathVariable String columnId, Authentication authentication) {
