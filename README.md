@@ -121,6 +121,86 @@ Vous devrez rendre votre projet via un dépôt GitHub. Voici les points importan
 - **Navigation** : Navigation fluide entre les différentes pages (login, liste des boards, page d’un board).
 - **Expérience utilisateur** : Application fonctionnelle, sans bugs bloquants et agréable à utiliser (feedback visuel, gestion des erreurs, etc.).
 
+## Configuration du proxy API avec Vite (développement)
+
+Si vous utilisez **Vite** pour ce projet, il est recommandé de configurer un **proxy** pour éviter les problèmes de CORS en développement et pour simplifier vos appels HTTP côté front.
+
+L’objectif est de pouvoir appeler l’API via des URLs relatives comme `/kanban-api/v1/boards/` au lieu de `https://kanban-api.joza-it.fr/kanban-api/v1/boards/`.
+
+### Configuration du fichier `vite.config.ts`
+
+Dans le fichier `vite.config.ts`, ajoute (ou adapte) la configuration suivante :
+
+```ts
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+    plugins: [react()],
+    server: {
+        proxy: {
+            "/kanban-api": "https://kanban-api.joza-it.fr",
+        },
+    },
+});
+````
+
+### Exemple d’appel à l’API avec Axios et le proxy
+
+Au lieu de pointer directement sur l’URL complète de l’API, vous pouvez créer une instance Axios qui utilise /api comme baseURL.
+
+Exemple :
+```ts
+// src/api/client.ts
+import axios from 'axios';
+
+const apiClient = axios.create({
+  baseURL: '/kanban-api', // grâce au proxy Vite, cela pointe vers https://kanban-api.joza-it.fr
+});
+
+// Intercepteur pour ajouter automatiquement le JWT à chaque requête
+apiClient.interceptors.request.use((config) => {
+  const token = localStorage.getItem('jwt');
+
+  if (token) {
+    config.headers = {
+      ...config.headers,
+      Authorization: `Bearer ${token}`,
+    };
+  }
+
+  return config;
+});
+
+export default apiClient;
+```
+
+Utilisation dans votre code :
+```ts
+// Exemple : récupérer les boards
+import apiClient from '../api/client';
+
+async function fetchBoards() {
+  const response = await apiClient.get('/v1/boards/'); // appel à /api/boards côté front
+  return response.data;
+}
+```
+
+ou encore :
+
+```ts
+async function login(username: string, password: string) {
+    const response = await apiClient.post('/v1/login', { username, password });
+    // L’API renverra le JWT, que vous pourrez ensuite stocker dans localStorage / sessionStorage
+    return response.data;
+}
+
+async function register(username: string, password: string) {
+    const response = await apiClient.post('/v1/register', { username, password });
+    return response.data;
+}
+```
+
 ### Livrables attendus
 
 - **Dépôt GitHub** avec le code source de l’application.
@@ -178,12 +258,34 @@ COPY --chown=nginx:nginx --from=builder /app/build /var/www/html/
 ### nginx.conf
 ```
 server {
- listen 80;
- listen [::]:80;
- root /var/www/html/;
- index index.html;
- location / {
-  try_files $uri $uri/ /index.html;
- }
+  listen 80;
+  listen [::]:80;
+
+  # Front React buildé par Vite / CRA
+  root /var/www/html/;
+  index index.html;
+
+  # Routes front (SPA)
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+
+  # Proxy vers l'API distante pour tout ce qui commence par /api
+  location /kanban-api/ {
+    proxy_pass https://kanban-api.joza-it.fr;
+
+    # Headers utiles pour l'API
+    proxy_set_header Host kanban-api.joza-it.fr;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+
+    proxy_set_header Authorization $http_authorization;
+
+    # (optionnel) timeout, etc.
+    proxy_connect_timeout 5s;
+    proxy_read_timeout 60s;
+  }
 }
+
 ```
