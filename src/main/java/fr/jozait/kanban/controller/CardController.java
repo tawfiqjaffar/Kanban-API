@@ -27,7 +27,7 @@ public class CardController {
     this.cardService = cardService;
   }
 
-  @Operation(summary = "Créer une carte")
+  @Operation(summary = "Créer une carte - le paramètre rank est optionnel. Par défaut, il prend la valeur du rank de la dernière carte + 1")
   @PostMapping("/")
   public ResponseEntity<Card> create(
       @RequestBody CardCreationForm form, Authentication authentication) {
