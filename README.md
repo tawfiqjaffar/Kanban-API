@@ -6,7 +6,22 @@ Le but de ce TP est de créer une application front-end avec **React** qui repro
 
 Vous utiliserez un backend déjà fourni pour gérer les données (boards, colonnes, cartes, commentaires). Une documentation est disponible ici : [https://kanban-api.joza-it.fr/swagger-ui.html](https://kanban-api.joza-it.fr/swagger-ui.html).
 
+-----
+## Application back-end
+
 ### ***Vous n'avez pas besoin de cloner ce projet, sauf indication contraire du professeur.***
+
+- Si vous avez des soucis avec l'API hébergée sur [https://kanban-api.joza-it.fr](https://kanban-api.joza-it.fr) vous pouvez cloner ce projet et lancer la commande suivante :
+
+`docker compose -f docker-compose-dev.yml up --build`
+
+***N'executez pas le docker-compose.yml. Il faudra utiliser le fichier docker-compose-dev.yml.***
+
+- Vous pourrez ensuite modifier le fichier `vite.config.ts` en remplaçant `https://kanban-api.joza-it.fr` par `http://localhost:9000` pour utiliser l'API locale.
+- Vous pouvez éventuellement, remplacer dans le fichier `nginx.conf` la ligne `proxy_pass https://kanban-api.joza-it.fr;` par `proxy_pass http://localhost:9000;` pour tester l'environnement docker sur votre application React.
+
+***MAIS NE PAS OUBLIER DE REMETTRE l'URL `kanban-api.joza-it.fr` DANS LE FICHIER `nginx.conf` LORSQUE VOUS SOUMETTREZ VOTRE PROJET.***
+-----
 
 L'application permettra aux utilisateurs de créer et de gérer des boards, des colonnes et des cartes avec une interface réactive et dynamique.
 
@@ -250,7 +265,7 @@ RUN npm run build
 
 FROM nginx:1.21.5-alpine
 COPY --chown=nginx:nginx nginx.conf /etc/nginx/conf.d/default.conf
-COPY --chown=nginx:nginx --from=builder /app/build /var/www/html/
+COPY --chown=nginx:nginx --from=builder /app/dist /var/www/html/
 
 ```
 

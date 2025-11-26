@@ -1,0 +1,34 @@
+services:
+  api:
+    container_name: kanban-api-dev
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres:5432/kanban"
+      SPRING_DATASOURCE_USERNAME: kanban
+      SPRING_DATASOURCE_PASSWORD: kanban
+      SPRING_LOGGING_LEVEL_ROOT: INFO
+      SPRING_SERVER_PORT: 8080
+    ports:
+      - "9000:8080"
+    networks:
+      - kanban-network
+    volumes:
+      - ${HOME}/.m2:/root/.m2
+
+  postgres:
+    container_name: kanban-postgres-dev
+    image: postgres:13-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: kanban
+      POSTGRES_PASSWORD: kanban
+      POSTGRES_DB: kanban
+    networks:
+      - kanban-network
+
+networks:
+  kanban-network:
