@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -27,7 +28,9 @@ public class CardController {
     this.cardService = cardService;
   }
 
-  @Operation(summary = "Créer une carte - le paramètre rank est optionnel. Par défaut, il prend la valeur du rank de la dernière carte + 1")
+  @Operation(
+      summary =
+          "Créer une carte - le paramètre rank est optionnel. Par défaut, il prend la valeur du rank de la dernière carte + 1")
   @PostMapping("/")
   public ResponseEntity<Card> create(
       @RequestBody CardCreationForm form, Authentication authentication) {
@@ -36,7 +39,8 @@ public class CardController {
     return ResponseEntity.ok(card);
   }
 
-  @Operation(summary = "Suppresion d'une carte")
+  @Operation(summary = "Suppresion d'une carte - cette route ne sera plus utilisée")
+  @Deprecated(since = "0.0.1-SNAPSHOT", forRemoval = true)
   @PostMapping("/{id}/delete")
   public ResponseEntity<StatusObject<Card>> delete(
       @PathVariable String id, @RequestBody CardCreationForm form, Authentication authentication) {
@@ -51,6 +55,17 @@ public class CardController {
       @PathVariable String id, @RequestBody CardCreationForm form, Authentication authentication) {
     var card = cardService.update(id, form, authentication);
     return ResponseEntity.ok(card);
+  }
+
+  @Operation(summary = "Supression d'une carte")
+  @DeleteMapping("/board/{boardId}/column/{columnId}/card/{cardId}")
+  public ResponseEntity<StatusObject<Card>> deleteV2(
+      @PathVariable String boardId,
+      @PathVariable String columnId,
+      @PathVariable String cardId,
+      Authentication authentication) {
+    var response = cardService.deleteById(cardId, columnId, boardId, authentication);
+    return ResponseEntity.ok(response);
   }
 
   @Operation(summary = "Déplacer une carte vers une nouvelle colonne")
